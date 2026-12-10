@@ -1,0 +1,4 @@
+# Small offline CI set; the runtime dependencies remain in requirements.txt.
+pandas>=2.2,<3
+pytest>=8,<10
+PyYAML>=6,<7

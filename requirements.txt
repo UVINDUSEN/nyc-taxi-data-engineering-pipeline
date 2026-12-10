@@ -1,0 +1,12 @@
+# Versions are bounded for Python 3.10+; install into a fresh virtual environment.
+prefect>=3.0,<4
+pandas>=2.2,<3
+numpy>=1.26,<3
+pyarrow>=17,<25
+psycopg2-binary>=2.9,<3
+SQLAlchemy>=2.0,<3
+streamlit>=1.38,<2
+plotly>=5.24,<7
+kafka-python>=2.2,<3
+prometheus-client>=0.20,<1
+python-dotenv>=1.0,<2

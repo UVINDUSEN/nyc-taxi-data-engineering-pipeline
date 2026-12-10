@@ -1,0 +1,31 @@
+groups:
+  - name: taxi-local-demo
+    rules:
+      - alert: KafkaBrokerUnavailable
+        expr: kafka_brokers < 3
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Fewer than three Kafka brokers are visible"
+      - alert: TaxiConsumerDown
+        expr: up{job="taxi-consumer"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Taxi consumer metrics endpoint is not available"
+      - alert: TaxiConsumerLagHigh
+        expr: sum(kafka_consumergroup_lag{consumergroup="taxi-aggregation-v1"}) > 500
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Taxi consumer is falling behind Kafka producer"
+      - alert: TaxiProcessingErrors
+        expr: increase(taxi_processing_errors_total[5m]) > 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Taxi stream processing encountered errors"
